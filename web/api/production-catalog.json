@@ -809,16 +809,41 @@
       "gateWarnings": [],
       "updatedAt": "2026-07-28T06:29:01.853Z",
       "cdnVerified": true
+    },
+    {
+      "schema": "grudge.production-label/v1",
+      "r2Key": "models/airship-zone/airship.glb",
+      "grudgeUuid": "3ba7a0a8-711a-5517-9e76-55ec5e3d0453",
+      "name": "airship",
+      "kind": "environment",
+      "subtype": null,
+      "category": "environment",
+      "group": "airship-zone",
+      "format": "glb",
+      "productionBaked": true,
+      "bakePipeline": "glb2glb-webp-1024-meshopt",
+      "deployReady": true,
+      "scaleBaked": true,
+      "scaleProfile": "environment",
+      "textureStatus": "embedded",
+      "meshes": 34,
+      "materials": 28,
+      "textures": 56,
+      "animations": 0,
+      "fileSize": 7225592,
+      "physicsLayer": "Default",
+      "labels": ["production", "cdn", "environment", "embedded", "airship"],
+      "notes": "Source was 156MB. Baked without height normalize. Bounds stay 48.6 x 76.5 x 52.1 m. Replaced a 1.5MB CDN object that was not this mesh.",
+      "sourceLocal": "../GrudgeBuilder/client/public/models/airship-zone/airship.glb",
+      "cdnUrl": "https://assets.grudge-studio.com/models/airship-zone/airship.glb",
+      "inspectScore": 80,
+      "gateIssues": [],
+      "gateWarnings": ["Root collider is a hull capsule, not a player body."],
+      "updatedAt": "2026-12-11T16:30:00.000Z",
+      "cdnVerified": true
     }
   ],
   "deferred": [
-    {
-      "r2Key": "models/airship-zone/airship.glb",
-      "reason": "156MB — run glb2glb + meshopt/draco before CDN",
-      "local": "F:\\GitHub\\GrudgeBuilder\\client\\public\\models\\airship-zone\\airship.glb",
-      "exists": true,
-      "bytes": 155856064
-    },
     {
       "r2Key": "models/vfx/impacts/supernova_1987a.glb",
       "reason": "128MB cinematic — not web combat-ready; bake LOD/clip",
