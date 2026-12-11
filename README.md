@@ -1,6 +1,6 @@
 # Grudge Pipeline
 
-**Asset Processing Hub for Grudge Studio** — Convert, optimize, avatar-rig, validate, and sync 3D assets.
+**Asset library and local ingest.** Production bake is ObjectStore `tools/grudge-convert`, then R2 `grudge-assets` and D1 `grudge-assets-db`. `https://grudge-pipeline.vercel.app` browses that result. It does not bake and it does not write D1. Player rows stay on Railway. Warlords play is `https://www.spawn.co/@racalvin/grudge-warlords`.
 
 ## What It Does
 

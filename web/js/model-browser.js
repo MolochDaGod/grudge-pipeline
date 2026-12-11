@@ -897,43 +897,13 @@ function queueCardSnapshot(m, card) {
     setCardThumb(card, thumbCacheMem.get(key));
     return;
   }
-  // 1) CDN shared thumbs → 2) IndexedDB → 3) live WebGL snap
+  // Shared CDN thumbs 404. Do not HEAD them and do not WebGL-snap the whole grid.
+  // A stored snap still shows. Clicking a card loads the mesh in the viewer.
   (async () => {
-    const cdn = await resolveCdnThumb(m);
-    if (cdn) {
-      thumbCacheMem.set(key, cdn);
-      if (card?.isConnected) setCardThumb(card, cdn);
-      return;
-    }
     const cached = await thumbGet(key);
-    if (cached) {
-      thumbCacheMem.set(key, cached);
-      if (card?.isConnected) setCardThumb(card, cached);
-      return;
-    }
-    if (!canSnapshot(m)) return;
-    const pending = card?.querySelector('.model-icon');
-    if (pending && !pending.querySelector('.thumb-pending') && !pending.querySelector('img.thumb')) {
-      const p = document.createElement('div');
-      p.className = 'thumb-pending';
-      p.textContent = 'snap…';
-      pending.appendChild(p);
-    }
-    const url = await resolveSnapshotUrl(m);
-    if (!url) return;
-    enqueueThumb({
-      key,
-      url,
-      onDone: (dataUrl) => {
-        if (dataUrl) {
-          thumbCacheMem.set(key, dataUrl);
-          if (card?.isConnected) setCardThumb(card, dataUrl);
-          updateThumbStat();
-        } else if (card?.isConnected) {
-          card.querySelector('.thumb-pending')?.remove();
-        }
-      },
-    });
+    if (!cached) return;
+    thumbCacheMem.set(key, cached);
+    if (card?.isConnected) setCardThumb(card, cached);
   })();
 }
 

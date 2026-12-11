@@ -1,6 +1,6 @@
 # Fleet Asset Truth — grudge-pipeline.vercel.app
 
-**Role:** Canonical UI + merge rules for **all game-usable** assets across Grudge Studio.
+**Role:** Library and merge rules. Bake is ObjectStore `grudge-convert`. Bytes are R2. The index is D1. This site does not write them. Warlords play is `https://www.spawn.co/@racalvin/grudge-warlords`.
 
 Live: https://grudge-pipeline.vercel.app/  
 API snapshot: `/api/fleet-truth.json` · needs: `/api/fleet-needs.json` · ship: `/api/production-catalog.json` · codex UUIDs: `/api/uuid-index.json` · local queue: `/api/convert-queue.json`

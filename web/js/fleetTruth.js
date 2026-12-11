@@ -32,7 +32,7 @@ export const FLEET_TRUTH_HOSTS = {
   open: 'https://open.grudge-studio.com',
   mineLoader: 'https://mine.grudge-studio.com',
   mineLoaderApi: 'https://mine-loader-api-production.up.railway.app',
-  warlords: 'https://grudgewarlords.com',
+  warlords: 'https://www.spawn.co/@racalvin/grudge-warlords',
   foundry: 'https://character.grudge-studio.com',
 };
 
@@ -56,8 +56,8 @@ export const SOURCE_PRIORITY = {
 export const GAME_USES = {
   warlords: {
     id: 'warlords',
-    label: 'Warlords / client',
-    hosts: ['grudgewarlords.com', 'client.grudge-studio.com'],
+    label: 'Warlords play',
+    hosts: ['www.spawn.co', 'grudgewarlords.com', 'client.grudge-studio.com'],
   },
   open: {
     id: 'open',

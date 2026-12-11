@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
-  "updated": "2026-11-21",
+  "updated": "2026-12-11",
   "pipeline": "https://grudge-pipeline.vercel.app/",
-  "role": "Canonical browser for fleet asset truth — D1 index, grudgeUuid, production labels, game-use contracts",
+  "role": "Asset library only. Bake is ObjectStore grudge-convert. Bytes are R2. The index is D1. This site does not write either.",
   "layers": {
     "identity": "id.grudge-studio.com",
     "playerState": "grudge-api-production-0d46 Railway Postgres",
@@ -10,9 +10,19 @@
     "binaries": "assets.grudge-studio.com (R2 grudge-assets)",
     "assetIndex": "D1 grudge-assets-db.asset_registry via https://api.grudge-studio.com/assets",
     "deployAi": "https://grudge-asset-deploy-ai.grudge.workers.dev",
-    "pipelineUi": "grudge-pipeline.vercel.app",
+    "pipelineUi": "grudge-pipeline.vercel.app (browse and label only)",
+    "bake": "ObjectStore/tools/grudge-convert",
+    "playWarlords": "https://www.spawn.co/@racalvin/grudge-warlords",
     "voxelWorlds": "mine-loader-api Railway Postgres"
   },
+  "factory": [
+    "Bake with ObjectStore tools/grudge-convert. Do not ship raw FBX to the browser.",
+    "Upload the GLB to R2 bucket grudge-assets. Public URL is https://assets.grudge-studio.com/{r2Key}.",
+    "Index that same r2Key in D1 grudge-assets-db.asset_registry. grudgeUuid is sha1 of grudge-asset: plus the r2Key.",
+    "Definitions stay on info.grudge-studio.com. Player bag and heroes stay on Railway.",
+    "Play heroes use the Toon race GLB through loadRaceKit. This library does not load them.",
+    "grudge-pipeline.vercel.app browses, checks UUIDs, and deep-links to Forge. It does not bake or write D1."
+  ],
   "ids": {
     "r2Key": "Relative path under CDN, e.g. models/grudge6/races/WK_Characters.glb",
     "grudgeUuid": "Deterministic UUID from sha1(\"grudge-asset:\" + r2Key)",

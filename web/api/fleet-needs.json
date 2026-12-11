@@ -358,7 +358,7 @@
     {
       "id": "pipeline",
       "url": "https://grudge-pipeline.vercel.app",
-      "role": "Bake/label/ship production assets"
+      "role": "Library browser. Bake is ObjectStore grudge-convert. Ship is R2 plus D1."
     },
     {
       "id": "foundry",
@@ -367,8 +367,8 @@
     },
     {
       "id": "warlords",
-      "url": "https://grudgewarlords.com",
-      "role": "Island/home combat"
+      "url": "https://www.spawn.co/@racalvin/grudge-warlords",
+      "role": "Warlords play world. grudgewarlords.com is the older launcher."
     },
     {
       "id": "grudox",

@@ -1,5 +1,7 @@
 # Grudge Pipeline Guide
 
+Production meshes are baked with ObjectStore `tools/grudge-convert`, uploaded to R2 `grudge-assets`, and indexed in D1 `grudge-assets-db`. The commands below only organize local zips in this repo. They are not a second baker, and they do not replace `loadRaceKit` for play heroes. The Vercel site is the library.
+
 ## Quick Start
 
 ```bash
